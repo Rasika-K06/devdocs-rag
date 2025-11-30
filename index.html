@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation Search - Windows 98</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Courier New", "Courier", monospace;
+            background: linear-gradient(135deg,
+                    #d2b0d2 0%,
+                    /* lavender */
+                    #f8bac1 33%,
+                    /* pink */
+                    #fce9b7 66%,
+                    /* cream yellow */
+                    #92d2d2 100%
+                    /* teal */
+                );
+            height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .window {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #dfdfdf #000 #000 #dfdfdf;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-bar {
+            background: linear-gradient(to right, #cbd1eb, #cccccc);
+            color: #4A4A4A;
+            padding: 3px 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 900;
+            font-size: 12px;
+            text-shadow: none;
+        }
+
+        .title-bar-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .title-bar-controls {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-bar-controls button {
+            width: 18px;
+            height: 16px;
+            padding: 0;
+            border: 1px solid;
+            border-color: #fff #000 #000 #fff;
+            background: #c0c0c0;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .title-bar-controls button:active {
+            border-color: #000 #fff #fff #000;
+        }
+
+        .window-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            border: 2px solid;
+            border-color: #808080 #fff #fff #808080;
+            padding: 4px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-title {
+            background: linear-gradient(to right, #7986CB, #9FA8DA);
+            color: white;
+            padding: 4px;
+            font-weight: bold;
+            font-size: 11px;
+            margin-bottom: 8px;
+            text-shadow: none;
+        }
+
+        .file-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            padding: 4px 8px;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid transparent;
+        }
+
+        .file-item:hover {
+            background: #9FA8DA;
+            color: white;
+        }
+
+        .file-item.empty {
+            color: #808080;
+            font-style: italic;
+            cursor: default;
+        }
+
+        .file-item.empty:hover {
+            background: transparent;
+            color: #808080;
+        }
+
+        .index-section {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px solid #808080;
+        }
+
+        .index-title {
+            font-weight: bold;
+            font-size: 10px;
+            margin-bottom: 6px;
+            color: #4A4A4A;
+        }
+
+        .index-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .index-input-group input {
+            width: 100%;
+            font-size: 10px;
+        }
+
+        .index-input-group button {
+            width: 100%;
+            font-size: 10px;
+            padding: 4px 8px;
+            min-width: 0;
+        }
+
+        .status-message {
+            font-size: 9px;
+            padding: 4px;
+            margin-top: 4px;
+            border: 1px solid #808080;
+        }
+
+        .status-message.success {
+            background: #baffc9;
+            color: #2d5a2d;
+        }
+
+        .status-message.error {
+            background: #ffb3ba;
+            color: #5a2d2d;
+        }
+
+        .status-message.info {
+            background: #bae1ff;
+            color: #2d3e5a;
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .messages-container {
+            flex: 1;
+            background: white;
+            border: 2px solid;
+            border-color: #808080 #fff #fff #808080;
+            padding: 8px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            padding: 6px 8px;
+        }
+
+        .message.user {
+            background: #f7b0c6;
+            color: #4A4A4A;
+            border: 1px solid #f7b0c6;
+            margin-left: 20%;
+        }
+
+        .message.ai {
+            background: #dfdfdf;
+            border: 1px solid #808080;
+            margin-right: 20%;
+        }
+
+        .welcome-text {
+            color: #808080;
+            text-align: center;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+
+        .input-area {
+            background: #c0c0c0;
+            padding: 8px;
+            border: 2px solid;
+            border-color: #808080 #fff #fff #808080;
+            display: flex;
+            gap: 4px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 4px;
+            border: 2px solid;
+            border-color: #808080 #fff #fff #808080;
+            font-family: inherit;
+            font-size: 11px;
+        }
+
+        input[type="text"]:focus {
+            outline: 1px dotted #000;
+            outline-offset: -3px;
+        }
+
+        button {
+            padding: 4px 16px;
+            border: 2px solid;
+            border-color: #fff #000 #000 #fff;
+            background: #c0c0c0;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            min-width: 80px;
+        }
+
+        button:active:not(:disabled) {
+            border-color: #000 #fff #fff #000;
+            padding: 5px 15px 3px 17px;
+        }
+
+        button:disabled {
+            color: #808080;
+            cursor: not-allowed;
+        }
+
+        ::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #dfdfdf;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #000 #000 #fff;
+        }
+
+        ::-webkit-scrollbar-button {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #fff #000 #000 #fff;
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">
+                <span>📚</span>
+                <span>Documentation Search</span>
+            </div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize">_</button>
+                <button aria-label="Maximize">□</button>
+                <button aria-label="Close">×</button>
+            </div>
+        </div>
+
+        <div class="window-body">
+            <!-- Left Sidebar: Source Files -->
+            <div class="sidebar">
+                <div class="sidebar-title">📁 Source Documents</div>
+                <div id="file-list" class="file-list">
+                    <div class="file-item empty">No sources yet - ask a question!</div>
+                </div>
+
+                <!-- Index New Directory Section -->
+                <div class="index-section">
+                    <div class="index-title">📂 Index New Directory</div>
+                    <div class="index-input-group">
+                        <input type="text" id="corpus-path" placeholder="C:\Path\To\Documents"
+                            title="Enter full path to directory containing documents" />
+                        <button id="index-btn" onclick="indexDirectory()">Build Index</button>
+                    </div>
+                    <div id="index-status"></div>
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="main-area">
+                <div id="messages" class="messages-container">
+                    <div class="welcome-text">
+                        Start by asking a question about your documentation!
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <form id="query-form" style="display: flex; gap: 4px; width: 100%;">
+                        <input type="text" id="query-input" placeholder="Type your question here..." required />
+                        <button type="submit" id="submit-btn">
+                            Send
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const messagesDiv = document.getElementById('messages');
+        const fileList = document.getElementById('file-list');
+        const queryForm = document.getElementById('query-form');
+        const queryInput = document.getElementById('query-input');
+        const submitBtn = document.getElementById('submit-btn');
+
+        let isProcessing = false;
+        let isFirstMessage = true;
+
+        function updateFileList(sources) {
+            fileList.innerHTML = '';
+
+            if (!sources || sources.length === 0) {
+                fileList.innerHTML = '<div class="file-item empty">No sources for this query</div>';
+                return;
+            }
+
+            sources.forEach(source => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <span>📄</span>
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            ${source.header}
+                        </div>
+                        <div style="font-size: 9px; color: #666; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            ${source.path}
+                        </div>
+                    </div>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function addMessage(content, isUser = false) {
+            if (isFirstMessage) {
+                messagesDiv.innerHTML = '';
+                isFirstMessage = false;
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            messageDiv.textContent = content;
+
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            return messageDiv;
+        }
+
+        function addStreamingMessage() {
+            if (isFirstMessage) {
+                messagesDiv.innerHTML = '';
+                isFirstMessage = false;
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai';
+            messageDiv.textContent = '';
+
+            messagesDiv.appendChild(messageDiv);
+
+            return messageDiv;
+        }
+
+        async function sendQuery(queryText) {
+            // Disable input while processing
+            isProcessing = true;
+            queryInput.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Wait...';
+
+            // Add user message
+            addMessage(queryText, true);
+
+            // Create AI message bubble for streaming
+            const aiMessageBubble = addStreamingMessage();
+
+            try {
+                const response = await fetch('http://localhost:5000/ask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text: queryText }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                let sourcesExtracted = false;
+
+                // Read stream
+                while (true) {
+                    const { done, value } = await reader.read();
+
+                    if (done) break;
+
+                    // Decode chunk
+                    const chunk = decoder.decode(value, { stream: true });
+                    buffer += chunk;
+
+                    // Extract sources if present
+                    if (!sourcesExtracted && buffer.includes('__SOURCES__')) {
+                        const sourcesMatch = buffer.match(/__SOURCES__(.+?)__SOURCES__/);
+                        if (sourcesMatch) {
+                            try {
+                                const sources = JSON.parse(sourcesMatch[1]);
+                                updateFileList(sources);
+                                sourcesExtracted = true;
+                                // Remove sources from buffer
+                                buffer = buffer.replace(/__SOURCES__.+?__SOURCES__\n?/, '');
+                            } catch (e) {
+                                console.error('Error parsing sources:', e);
+                            }
+                        }
+                    }
+
+                    // Update message with remaining buffer
+                    if (sourcesExtracted || !buffer.includes('__SOURCES__')) {
+                        aiMessageBubble.textContent = buffer;
+                    }
+
+                    // Auto-scroll to bottom
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                aiMessageBubble.textContent = 'Error: Unable to get response. Make sure the server is running!';
+                aiMessageBubble.style.background = '#ff9999';
+            } finally {
+                // Re-enable input
+                isProcessing = false;
+                queryInput.disabled = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send';
+                queryInput.focus();
+            }
+        }
+
+        queryForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (isProcessing) return;
+
+            const queryText = queryInput.value.trim();
+            if (!queryText) return;
+
+            // Clear input
+            queryInput.value = '';
+
+            // Send query
+            await sendQuery(queryText);
+        });
+
+        // Focus input on load
+        queryInput.focus();
+
+        // Directory indexing function
+        async function indexDirectory() {
+            const corpusPath = document.getElementById('corpus-path').value.trim();
+            const indexBtn = document.getElementById('index-btn');
+            const statusDiv = document.getElementById('index-status');
+
+            if (!corpusPath) {
+                statusDiv.className = 'status-message error';
+                statusDiv.textContent = 'Please enter a directory path';
+                return;
+            }
+
+            // Disable button and show loading state
+            indexBtn.disabled = true;
+            indexBtn.textContent = 'Indexing...';
+            statusDiv.className = 'status-message info';
+            statusDiv.textContent = 'Building index, please wait...';
+
+            try {
+                const response = await fetch('http://localhost:5000/index', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ corpus_path: corpusPath }),
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    statusDiv.className = 'status-message success';
+                    statusDiv.textContent = `✓ Indexed ${result.file_count} files (${result.chunk_count} chunks)`;
+
+                    // Clear file list since new index was built
+                    fileList.innerHTML = '<div class="file-item empty">Ask a question to see sources!</div>';
+                } else {
+                    statusDiv.className = 'status-message error';
+                    statusDiv.textContent = `Error: ${result.error || 'Failed to build index'}`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                statusDiv.className = 'status-message error';
+                statusDiv.textContent = 'Error: Server not responding';
+            } finally {
+                indexBtn.disabled = false;
+                indexBtn.textContent = 'Build Index';
+            }
+        }
+    </script>
+</body>
+
+</html>
